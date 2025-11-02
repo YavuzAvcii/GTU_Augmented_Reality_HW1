@@ -1,0 +1,46 @@
+# Large Video Files
+*.mp4
+
+# =============== #
+# Unity generated #
+# =============== #
+
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+
+# Uncomment if you have physical build folders
+# /[Bb]uild/
+
+# ============ #
+# Visual Studio #
+# ============ #
+.vs/
+*.csproj
+*.sln
+*.user
+*.unityproj
+*.suo
+*.tmp
+*.userprefs
+
+# =============== #
+# OS generated #
+# =============== #
+.DS_Store
+Thumbs.db
+
+# ================= #
+# Rider / JetBrains #
+# ================= #
+.idea/
+*.sln.iml
+
+# ================= #
+# Unity cache #
+# ================= #
+UserSettings/
