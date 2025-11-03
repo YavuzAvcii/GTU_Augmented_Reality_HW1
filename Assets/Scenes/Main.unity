@@ -415,7 +415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_PlanePrefab: {fileID: 5552389758305058327, guid: c5d12dca2f9fb9d4a9e8c32bac6d77a6, type: 3}
-  m_DetectionMode: -1
+  m_DetectionMode: 1
 --- !u!114 &336806367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2797,8 +2797,8 @@ MonoBehaviour:
   rotateSpeed: 5
   objectSpawnPos: 1.5
   user: {fileID: 1582146671}
-  hamburger: {fileID: 100000, guid: 54b107e50acd7e24b96d7de887c68833, type: 3}
-  banana: {fileID: 100000, guid: 461f0170c82b53340a9812199b63bbd4, type: 3}
+  hamburger: {fileID: 3418130345312994166, guid: 8150d93649b2c314790cb65b0ce4c98a, type: 3}
+  banana: {fileID: 8162383300755458020, guid: e151fd91b2aa7324ba381cc3fb93b7f6, type: 3}
   UIElements: {fileID: 173140488}
 --- !u!1 &2083154903
 GameObject:

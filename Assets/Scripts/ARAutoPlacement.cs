@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
+using UnityEngine.XR.ARSubsystems;
 
 public class AutoPlaceOnPlane : MonoBehaviour
 {
@@ -11,7 +12,8 @@ public class AutoPlaceOnPlane : MonoBehaviour
     {
         planeManager = FindObjectOfType<ARPlaneManager>();
         arLayout.SetActive(false);
-
+        planeManager.requestedDetectionMode = PlaneDetectionMode.Horizontal;
+        DisableVerticalPlanes();
         planeManager.planesChanged += OnPlanesChanged;
     }
 
@@ -23,6 +25,8 @@ public class AutoPlaceOnPlane : MonoBehaviour
 
     void OnPlanesChanged(ARPlanesChangedEventArgs args)
     {
+        HideVerticalPlanes(args);
+
         if (isPlaced || args.added.Count == 0) return;
 
         // Get the first detected plane
@@ -43,5 +47,30 @@ public class AutoPlaceOnPlane : MonoBehaviour
         //     p.gameObject.SetActive(false);
 
         // planeManager.enabled = false;
+    }
+    
+    private void DisableVerticalPlanes()
+    {
+        foreach (var plane in planeManager.trackables)
+        {
+            if (plane.alignment == PlaneAlignment.Vertical)
+            {
+                plane.gameObject.SetActive(false);
+            }
+        }
+    }
+    private void HideVerticalPlanes(ARPlanesChangedEventArgs args)
+    {
+        foreach (var plane in args.added)
+        {
+            if (plane.alignment == PlaneAlignment.Vertical)
+                plane.gameObject.SetActive(false);
+        }
+
+        foreach (var plane in planeManager.trackables)
+        {
+            if (plane.alignment == PlaneAlignment.Vertical)
+                plane.gameObject.SetActive(false);
+        }
     }
 }
