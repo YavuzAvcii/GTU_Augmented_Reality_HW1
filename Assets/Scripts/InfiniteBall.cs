@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class InfiniteBall : MonoBehaviour, IInteractable
 {   
     [SerializeField] float rotateSpeed = 5f;
+    [SerializeField] float objectSpawnPos = 1.5f;
     [SerializeField] Transform user;
     [SerializeField] GameObject hamburger;
     [SerializeField] GameObject banana;
@@ -24,7 +25,7 @@ public class InfiniteBall : MonoBehaviour, IInteractable
 
     public void GiveBanana() {
         Vector3 directionVec = user.position -transform.position;
-        directionVec = directionVec / 2;
+        directionVec = directionVec / objectSpawnPos;
         Vector3 spawnPos = transform.position + directionVec;
         GameObject.Instantiate(banana, spawnPos, Quaternion.identity);
     }
